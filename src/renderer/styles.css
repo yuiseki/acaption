@@ -1,0 +1,109 @@
+:root {
+  --ls-text: #b8cce8;
+  --ls-text-dim: #4a6090;
+  --pulse: 0;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Noto Sans CJK JP", "Noto Sans", sans-serif;
+}
+
+body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.overlay-root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 64px 48px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.caption-shell {
+  --pulse: 0;
+  max-width: min(2800px, 100%);
+  background: rgba(5, 7, 14, 0.88);
+  border: 1px solid rgba(30, 48, 100, 0.38);
+  border-radius: 6px;
+  padding: 20px 36px 28px;
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.5),
+    0 0 calc(18px + 36px * var(--pulse)) rgba(61, 107, 191, calc(0.07 + 0.18 * var(--pulse)));
+  transform: translateY(0) scale(calc(1 + 0.01 * var(--pulse)));
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease,
+    box-shadow 80ms linear;
+  pointer-events: none;
+  position: relative;
+  z-index: 40;
+}
+
+.caption-shell.hidden {
+  opacity: 0;
+  transform: translateY(16px) scale(0.985);
+}
+
+.caption-line {
+  margin: 8px 0 0;
+  color: var(--ls-text);
+  font-size: 84px;
+  line-height: 1.25;
+  font-weight: 600;
+  text-align: center;
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(61, 107, 191, 0.22);
+}
+
+.audio-visualizer {
+  display: block;
+  width: min(2728px, calc(100vw - 240px));
+  height: 144px;
+  margin: 0 auto;
+  opacity: 0.95;
+}
+
+.debug-replay {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: 1px solid rgba(30, 48, 100, 0.55);
+  border-radius: 4px;
+  background: rgba(5, 7, 14, 0.88);
+  color: var(--ls-text-dim);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  z-index: 30;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.debug-replay:hover {
+  background: rgba(10, 15, 32, 0.95);
+  color: var(--ls-text);
+}
+
+.debug-replay:active {
+  transform: translateY(1px);
+}
+
+.debug-replay[disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
