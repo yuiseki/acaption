@@ -22,6 +22,7 @@ import {
 } from '../shared/ipc';
 
 import { isRequestSupportedByAcaption } from './ipc-runtime';
+import { shouldUseRendererDevServer } from './runtime-options';
 import { buildOverlayWindowOptions } from './window';
 
 type Deferred<T> = {
@@ -54,8 +55,7 @@ class SequentialJobQueue {
 }
 
 export class AcaptionRuntime {
-  private readonly isDev =
-    process.env.NODE_ENV === 'development' || !app.isPackaged;
+  private readonly isDev = shouldUseRendererDevServer(process.env);
   private readonly queue = new SequentialJobQueue();
   private readonly pendingJobs = new Map<
     string,

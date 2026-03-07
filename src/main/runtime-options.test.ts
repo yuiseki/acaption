@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { loadRuntimeOptions } from './runtime-options';
+import {
+  loadRuntimeOptions,
+  shouldUseRendererDevServer,
+} from './runtime-options';
 
 describe('loadRuntimeOptions', () => {
   afterEach(() => {
@@ -22,5 +25,21 @@ describe('loadRuntimeOptions', () => {
 
     expect(options.autoDemo).toBe(true);
     expect(options.demoExit).toBe(true);
+  });
+});
+
+describe('shouldUseRendererDevServer', () => {
+  it('uses the dev server only when VITE_DEV_SERVER_URL is present', () => {
+    expect(
+      shouldUseRendererDevServer({
+        VITE_DEV_SERVER_URL: 'http://localhost:5173',
+      }),
+    ).toBe(true);
+
+    expect(
+      shouldUseRendererDevServer({
+        NODE_ENV: 'development',
+      }),
+    ).toBe(false);
   });
 });

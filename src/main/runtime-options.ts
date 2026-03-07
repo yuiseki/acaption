@@ -14,3 +14,9 @@ export function loadRuntimeOptions(): RuntimeOptions {
     demoExit: readBooleanEnv('CAPTION_OVERLAY_DEMO_EXIT'),
   };
 }
+
+export function shouldUseRendererDevServer(
+  env: NodeJS.ProcessEnv,
+): boolean {
+  return typeof env.VITE_DEV_SERVER_URL === 'string' && env.VITE_DEV_SERVER_URL.trim().length > 0;
+}

@@ -7,8 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "demo": "npm run build && DISPLAY=${CAPTION_OVERLAY_DISPLAY:-${DISPLAY:-:1}} CAPTION_OVERLAY_AUTODEMO=1 CAPTION_OVERLAY_DEMO_EXIT=1 electron . --no-sandbox",
-    "start": "electron . --no-sandbox",
+    "demo": "node ./scripts/run-electron-with-x11-env.mjs --auto-demo --exit-after-demo",
+    "start": "node ./scripts/run-electron-with-x11-env.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },

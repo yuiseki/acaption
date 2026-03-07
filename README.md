@@ -19,7 +19,15 @@ npm run dev
 npm run demo
 ```
 
-`npm run demo` は build 後に demo 音声を 1 回表示して、自動で終了します。
+`npm run demo` は desktop session の `DISPLAY` / `XAUTHORITY` を自動検出し、build 後に demo 音声を 1 回表示して自動で終了します。
+
+明示指定したい場合:
+
+```bash
+CAPTION_OVERLAY_DISPLAY=:0 \
+CAPTION_OVERLAY_XAUTHORITY=/run/user/1000/gdm/Xauthority \
+npm run demo
+```
 
 ## IPC
 

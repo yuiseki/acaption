@@ -28,7 +28,10 @@ async function bootstrap(): Promise<void> {
 }
 
 app.whenReady().then(() => {
-  void bootstrap();
+  void bootstrap().catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : String(error));
+    app.exit(1);
+  });
 });
 
 app.on('window-all-closed', () => {
