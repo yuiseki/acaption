@@ -7,7 +7,7 @@ Electron + React + TypeScript で実装した caption-only overlay です。
 - `tmp/tauri-caption-overlay-poc` の caption 表示のみを移植
 - lock screen 機能は非搭載
 - 互換 TCP IPC は `speak` / `notify` のみサポート
-- 開発中の既定ポートは `127.0.0.1:47842`
+- 既定ポートは `127.0.0.1:47832`
 
 ## Commands
 
@@ -55,4 +55,6 @@ npm run demo
 
 - `lock_screen_show` / `lock_screen_hide` は意図的に拒否します
 - 実 display 上での透明ウィンドウ、GPU、always-on-top は手動検証が必要です
-- 既存系との切り替えは E2E 段階で `CAPTION_OVERLAY_IPC_PORT` を差し替える想定です
+- `npm run demo` は既定で `CAPTION_OVERLAY_DEMO_IPC_PORT=47842` を使い、常用 port と競合しません
+- `yuiclaw voice-command operator start-overlay` からは `acaption-overlay` セッションとして起動されます
+- `python/src/acaption/ipc_client.py` には migration 向けの Python IPC client を置いており、`tmp/whispercpp-listen` の Wave 1 抽出で利用します
